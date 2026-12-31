@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
+
+    <com.example.lsmovil.ui.widget.PoseView
+        android:id="@+id/pose"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="56dp" />
+
+    <TextView
+        android:id="@+id/missing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="@string/pose_missing"
+        android:textAppearance="?textAppearanceBodyLarge"
+        android:textColor="@color/on_stage_muted"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/steps"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="4dp"
+        android:gravity="center"
+        android:textAppearance="?textAppearanceLabelLarge"
+        android:textColor="@color/on_stage_muted"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/turn_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="58dp"
+        android:background="@drawable/bg_stage_scrim"
+        android:importantForAccessibility="no"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:text="@string/player_turn_hint"
+        android:textAppearance="?textAppearanceLabelLarge"
+        android:textColor="@color/on_stage"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="4dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pause"
+            style="@style/Button.Stage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/player_pause"
+            app:icon="@drawable/ic_pause" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/slow"
+            style="@style/Button.Stage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="true"
+            android:contentDescription="@string/player_slow"
+            app:icon="@drawable/ic_slow" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/zoom"
+            style="@style/Button.Stage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="true"
+            android:contentDescription="@string/player_zoom"
+            app:icon="@drawable/ic_zoom" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/own"
+            style="@style/Button.Stage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="true"
+            android:contentDescription="@string/player_own"
+            app:icon="@drawable/ic_turn" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mirror"
+            style="@style/Button.Stage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="true"
+            android:contentDescription="@string/player_mirror"
+            app:icon="@drawable/ic_flip" />
+    </LinearLayout>
+</merge>

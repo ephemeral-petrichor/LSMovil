@@ -1,0 +1,19 @@
+// The way a fingertip has gone. uv0: x across the ribbon, y from the finger (0) to the end of the trail (1).
+material {
+    name : trail, shadingModel : unlit, requires : [ uv0, color ], blending : transparent, culling : none, depthWrite : false,
+    flipUV : false
+}
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        float2 u = getUV0();
+        float side = abs(u.x * 2.0 - 1.0), left = 1.0 - u.y;
+        float4 c = getColor();
+        // A bright heart inside a soft body, so that it reads on light and on dark places. Faint trails are only a blur.
+        float clear = smoothstep(0.30, 0.75, c.a);
+        float body = 1.0 - smoothstep(0.35 * clear, 1.0, side), heart = clear * (1.0 - smoothstep(0.0, 0.42, side));
+        float a = c.a * body * left * (0.35 + 0.65 * left);
+        float3 rgb = mix(c.rgb, float3(1.0), heart * 0.45 * left) * 1.25;
+        material.baseColor = float4(rgb * a, a);
+    }
+}

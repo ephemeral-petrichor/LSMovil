@@ -1,0 +1,59 @@
+// Hair. Vertex color: x depth, y loose ends, z open sky, w place around the lock. The tangent goes along the hair.
+material {
+    name : hair, shadingModel : lit, requires : [ color, tangents ],
+    parameters : [ { type : float3, name : root }, { type : float3, name : tip }, { type : float3, name : rim } ]
+}
+fragment {
+    float hash(highp vec3 p) {
+        p = fract(p * float3(0.1031, 0.1030, 0.0973));
+        p += dot(p, p.yxz + 33.33);
+        return fract((p.x + p.y) * p.z);
+    }
+    float noise(highp vec3 x) {
+        highp vec3 i = floor(x), f = fract(x);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + float3(1, 0, 0)), f.x), mix(hash(i + float3(0, 1, 0)), hash(i + float3(1, 1, 0)), f.x), f.y),
+                   mix(mix(hash(i + float3(0, 0, 1)), hash(i + float3(1, 0, 1)), f.x), mix(hash(i + float3(0, 1, 1)), hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
+    }
+    // Tilts the normal by a height. The place is moved one pixel to each side, so nothing looks like blocks.
+    // Phones round small numbers to zero, so everything is measured in pixels.
+    float3 tilt(float here, float right, float up, float amount) {
+        highp vec3 n = getWorldGeometricNormalVector();
+        highp vec3 dx = dFdx(getWorldPosition()), dy = dFdy(getWorldPosition());
+        highp float pixels = 1.0 / max(max(length(dx), length(dy)), 0.00001);
+        dx *= pixels;
+        dy *= pixels;
+        highp vec3 a = cross(dy, n), b = cross(n, dx);
+        highp float area = dot(dx, a);
+        highp vec3 g = sign(area) * ((right - here) * a + (up - here) * b) * (amount * pixels);
+        highp vec3 bent = max(abs(area), 0.05) * n - g;
+        return normalize(bent * getWorldTangentFrame());
+    }
+    float strands(highp float w) {
+        return noise(vec3(w * 26.0, 0.5, 0.5)) * 0.62 + noise(vec3(w * 61.0, 4.5, 0.5)) * 0.38;
+    }
+    void material(inout MaterialInputs material) {
+        float4 m = getColor();
+        highp float w = m.w, wx = dFdx(w), wy = dFdy(w);
+        // Single hairs up close. From far they would only flicker.
+        float near = 1.0 - smoothstep(0.010, 0.034, max(abs(wx), abs(wy)));
+        float hairs = 0.5;
+        if (near > 0.0) {
+            hairs = strands(w);
+            material.normal = tilt(hairs, strands(w + wx), strands(w + wy), 0.0022 * near);
+        }
+        prepareMaterial(material);
+        float3 c = mix(materialParams.root, materialParams.tip, clamp(m.x * 0.7 + m.y * 0.8, 0.0, 1.0));
+        c *= mix(1.0, 0.74 + 0.52 * hairs, near);
+        c *= mix(0.30, 1.0, m.z);
+        material.baseColor.rgb = c;
+        material.roughness = 0.52 + 0.14 * (hairs - 0.5) * near;
+        material.reflectance = 0.38;
+        // Light makes a ring across the hair, not a spot.
+        material.anisotropy = 0.6;
+        material.anisotropyDirection = float3(1.0, 0.0, 0.0);
+        material.ambientOcclusion = mix(0.3, 1.0, m.z);
+        float edge = 1.0 - clamp(dot(getWorldNormalVector(), getWorldViewVector()), 0.0, 1.0);
+        material.emissive = float4(materialParams.rim * edge * edge * edge * m.z * 0.45, 0.0);
+    }
+}

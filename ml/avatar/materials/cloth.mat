@@ -1,0 +1,226 @@
+// Clothes and sleeves, with patterns and weaves painted by formula so that every color works.
+// Vertex color: in sleeves x goes around and y from the shoulder to the wrist. z is the open sky. In clothes
+// x is a ribbed edge and y a seam.
+material {
+    name : cloth, shadingModel : cloth, requires : [ color ], variables : [ place ],
+    parameters : [
+        { type : float3, name : base }, { type : float3, name : second }, { type : float3, name : third },
+        { type : float3, name : rim }, { type : int, name : pattern }, { type : float, name : sleeve },
+        // 0 knitted wool, 1 denim, 2 thick wool, 3 fleece, 4 smooth canvas, 5 cord
+        { type : int, name : fabric }
+    ]
+}
+vertex {
+    void materialVertex(inout MaterialVertexInputs material) {
+        material.place = float4(getPosition().xyz, 1.0);
+    }
+}
+fragment {
+    float hash(highp vec3 p) {
+        p = fract(p * float3(0.1031, 0.1030, 0.0973));
+        p += dot(p, p.yxz + 33.33);
+        return fract((p.x + p.y) * p.z);
+    }
+    float noise(highp vec3 x) {
+        highp vec3 i = floor(x), f = fract(x);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + float3(1, 0, 0)), f.x), mix(hash(i + float3(0, 1, 0)), hash(i + float3(1, 1, 0)), f.x), f.y),
+                   mix(mix(hash(i + float3(0, 0, 1)), hash(i + float3(1, 0, 1)), f.x), mix(hash(i + float3(0, 1, 1)), hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
+    }
+    // Tilts the normal by a height. The place is moved one pixel to each side, so nothing looks like blocks.
+    // Phones round small numbers to zero, so everything is measured in pixels.
+    float3 tilt(float here, float right, float up, float amount) {
+        highp vec3 n = getWorldGeometricNormalVector();
+        highp vec3 dx = dFdx(getWorldPosition()), dy = dFdy(getWorldPosition());
+        highp float pixels = 1.0 / max(max(length(dx), length(dy)), 0.00001);
+        dx *= pixels;
+        dy *= pixels;
+        highp vec3 a = cross(dy, n), b = cross(n, dx);
+        highp float area = dot(dx, a);
+        highp vec3 g = sign(area) * ((right - here) * a + (up - here) * b) * (amount * pixels);
+        highp vec3 bent = max(abs(area), 0.05) * n - g;
+        return normalize(bent * getWorldTangentFrame());
+    }
+    float petal(float2 p, float n) {
+        float a = atan(p.y, p.x);
+        return length(p) * (1.0 + 0.32 * cos(a * n));
+    }
+    float hash2(highp vec2 p) {
+        return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453);
+    }
+    float band(float x, float a, float b, float w) {
+        return smoothstep(a - w, a + w, x) * (1.0 - smoothstep(b - w, b + w, x));
+    }
+    float box(float2 p, float2 c, float2 h) {
+        float2 d = abs(p - c) - h;
+        return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+    }
+    // Height of the threads. q is measured in shoulders, around and along the garment.
+    float threads(highp vec2 q, float rib) {
+        if (rib > 0.5) {
+            return 0.5 + 0.5 * cos(q.x * 6.2832);
+        }
+        int k = materialParams.fabric;
+        if (k == 1) {
+            highp float d = (q.x + q.y * 0.55) * 110.0;
+            return (0.5 + 0.5 * sin(d * 6.2832)) * 0.7 + hash2(floor(q * 220.0)) * 0.3;
+        }
+        if (k == 3) {
+            return noise(float3(q * 70.0, 3.0)) * 0.6 + noise(float3(q * 170.0, 7.0)) * 0.4;
+        }
+        if (k == 5) {
+            return 0.5 + 0.5 * sin((q.y * 60.0 + q.x * 20.0) * 6.2832);
+        }
+        if (k == 4) {
+            highp vec2 g = q * 95.0;
+            return 0.5 + 0.25 * sin(g.x * 6.2832) + 0.25 * sin(g.y * 6.2832);
+        }
+        // Stockinette: columns of stitches with the shape of a V.
+        highp vec2 g = q * (k == 2 ? 24.0 : 50.0);
+        g.y *= 1.25;
+        float x = abs(fract(g.x) - 0.5) * 2.0;
+        float y = fract(g.y + x * 0.62);
+        return pow(max(0.0, sin(x * 3.1416)), 0.6) * (0.35 + 0.65 * sin(y * 3.1416));
+    }
+    void material(inout MaterialInputs material) {
+        highp vec3 p = variable_place.xyz;
+        bool arm = materialParams.sleeve > 0.5;
+        float2 q = arm ? getColor().xy : float2(0.0);
+        float open = getColor().z;
+        // Around the arm there is 0.7, and from the shoulder to the wrist about 1.65.
+        highp vec2 g = arm ? vec2(q.x * 0.72, q.y * 1.65) : vec2(atan(p.x, p.z + 0.03) * 0.31, p.y);
+        // Ribs are counted around: 40 in a cuff, 72 in a collar.
+        highp vec2 ribs = vec2(arm ? q.x * 40.0 : g.x * (72.0 / 6.2832 / 0.31), 0.0);
+        float rib = arm ? band(q.y, 0.925, 1.1, 0.002) : getColor().x;
+        float3 c = materialParams.base;
+        float3 s = materialParams.second, t = materialParams.third;
+        int k = materialParams.pattern;
+        float w = 0.003;
+        float sewn = 0.0;
+        if (k == 1) {                       // sailor stripes
+            float y = arm ? q.y * 9.0 : p.y * 4.6;
+            c = mix(c, s, smoothstep(0.62, 0.68, abs(fract(y) * 2.0 - 1.0)) * (1.0 - rib));
+        } else if (k == 2) {                // flowers embroidered on the yoke and over the cuffs
+            float d = arm ? 9.0 : length(float2(p.x, (p.y - 0.17) * 1.35));
+            float yoke = arm ? band(q.y, 0.795, 0.915, w) : 1.0 - smoothstep(0.405, 0.41, d);
+            if (yoke > 0.0 && (arm || p.y > -0.32)) {
+                c = mix(c, s, yoke);
+                float2 h = arm ? float2(q.x * 6.0, (q.y - 0.855) * 13.2)
+                               : float2(atan(p.x, -(p.y - 0.17) * 1.35) * 3.2, (d - 0.315) * 9.0);
+                float odd = mod(floor(h.x), 2.0);
+                float2 f = float2(fract(h.x) - 0.5, h.y);
+                float3 bloom = odd > 0.5 ? t : materialParams.base;
+                float r = length(f), a = atan(f.y, f.x);
+                // Six wide petals with a line in the middle, two leaves and a round heart.
+                float leaf = abs(cos(a * 3.0));
+                float flower = 1.0 - smoothstep(0.0, 0.025, r - 0.40 * (0.42 + 0.58 * pow(leaf, 0.7)));
+                float2 v = float2(abs(fract(h.x + 0.5) - 0.5), abs(f.y));
+                float leaves = 1.0 - smoothstep(0.0, 0.02, length((v - float2(0.0, 0.16)) * float2(1.9, 1.0)) - 0.12);
+                float heart = 1.0 - smoothstep(0.085, 0.105, r);
+                float vein = (1.0 - smoothstep(0.012, 0.03, abs(sin(a * 3.0 + 1.5708)) * r)) * step(0.13, r);
+                c = mix(c, float3(0.06, 0.30, 0.14), leaves * yoke);
+                c = mix(c, bloom, flower * yoke);
+                c = mix(c, bloom * 0.62, vein * flower * yoke);
+                c = mix(c, float3(0.95, 0.62, 0.08), heart * yoke);
+                // A border of small stitches at each side.
+                float along = arm ? abs(q.y - 0.855) / 0.060 : (d - 0.315) / 0.090;
+                float edge = band(along, 0.83, 0.92, 0.02) * step(0.35, fract(h.x * 5.0));
+                c = mix(c, t, edge * yoke);
+                sewn = max(max(flower, leaves), max(heart, edge)) * yoke;
+            }
+        } else if (k == 3) {                // stepped fret, as in woven belts
+            float y = arm ? (q.y - 0.80) * 9.0 : (p.y + 0.34) * 5.0;
+            float x = arm ? q.x * 8.0 : atan(p.x, p.z) * 4.0;
+            if (abs(y) < 0.62) {
+                c = s;
+                float cell = fract(x);
+                float stair = floor(cell * 6.0) / 6.0;
+                c = mix(c, t, step(abs(y), 0.44) * step(abs(y / 0.88 + 0.5 - stair), 0.20));
+                c = mix(c, t, band(abs(y), 0.50, 0.55, w));
+                sewn = 0.4;
+            }
+        } else if (k == 4) {                // color that melts into another
+            float y = arm ? q.y : clamp((0.1 - p.y) / 1.1, 0.0, 1.0);
+            c = mix(c, s, smoothstep(0.15, 0.95, y));
+        } else if (k == 5) {                // night sky
+            float2 h = arm ? q * float2(6.0, 13.0) : p.xy * 7.5;
+            float2 cell = floor(h);
+            float n = hash2(cell);
+            float2 f = fract(h) - 0.5 - (float2(n, fract(n * 7.0)) - 0.5) * 0.5;
+            float star = (1.0 - smoothstep(0.03, 0.075 + 0.06 * n, petal(f, 5.0))) * step(0.45, n);
+            c = mix(c, s, clamp((arm ? q.y : -p.y) * 0.5, 0.0, 0.5));
+            c = mix(c, t, star);
+            sewn = star;
+        } else if (k == 6) {                // two tone varsity sleeves
+            c = arm ? s : c;
+            if (arm) { c = mix(c, t, band(q.y, 0.945, 0.957, w) + band(q.y, 0.970, 0.982, w)); }
+        }
+        // Threads up close. Embroidery is raised and its threads lie together.
+        highp vec2 gx = dFdx(g), gy = dFdy(g);
+        // Behind the back the angle jumps from one end to the other.
+        gx.x = abs(gx.x) > 0.2 ? 0.0 : gx.x;
+        gy.x = abs(gy.x) > 0.2 ? 0.0 : gy.x;
+        float each = arm ? 40.0 / 0.72 : 72.0 / 6.2832 / 0.31;
+        float rx = gx.x * each, ry = gy.x * each;
+        float size = rib > 0.5 ? max(abs(rx), abs(ry)) : max(length(gx), length(gy)) * (materialParams.fabric == 2 ? 24.0 : 60.0);
+        float near = 1.0 - smoothstep(0.16, 0.50, size);
+        float here = 0.5;
+        if (near > 0.0) {
+            here = threads(g, rib);
+            float right = threads(g + gx, rib), up = threads(g + gy, rib);
+            if (rib > 0.5) {
+                here = threads(ribs, rib);
+                right = threads(ribs + vec2(rx, 0.0), rib);
+                up = threads(ribs + vec2(ry, 0.0), rib);
+            }
+            if (sewn > 0.5) {
+                here = 0.5 + 0.5 * sin((g.x + g.y * 0.6) * 900.0);
+                right = 0.5 + 0.5 * sin((g.x + gx.x + (g.y + gx.y) * 0.6) * 900.0);
+                up = 0.5 + 0.5 * sin((g.x + gy.x + (g.y + gy.y) * 0.6) * 900.0);
+            }
+            float amount = rib > 0.5 ? 0.0065 : sewn > 0.5 ? 0.0012 : materialParams.fabric == 2 ? 0.0100
+                    : materialParams.fabric == 0 ? 0.0050 : 0.0016;
+            material.normal = tilt(here, right, up, amount * near);
+        }
+        prepareMaterial(material);
+        c *= mix(1.0, 0.72 + 0.40 * here, near * (sewn > 0.5 ? 0.6 : 1.0));
+        // Seams, pockets and buttons of thick clothes.
+        if (!arm && p.z > 0.0 && (materialParams.fabric == 1 || materialParams.fabric == 4)) {
+            float x = abs(p.x), stitch = 0.0, valley = 0.0, button = 1.0;
+            if (materialParams.fabric == 1) {
+                float pocket = box(p.xy, float2(0.0, -0.58), float2(0.115, 0.095));
+                float bib = p.y > -0.86 ? max(abs(x - 0.215), p.y + 0.40) : 1.0;
+                float hem = max(abs(p.y + 0.388), x - 0.215);
+                float belt = min(abs(p.y + 0.80), abs(p.y + 0.885));
+                float d = min(min(abs(pocket), max(abs(p.y + 0.535), x - 0.115)), belt);
+                valley = 1.0 - smoothstep(0.001, 0.006, min(abs(pocket), belt));
+                float inner = min(abs(d - 0.013), min(bib, hem));
+                stitch = (1.0 - smoothstep(0.0022, 0.0042, inner)) * step(0.36, fract((p.x + p.y) * 30.0));
+                button = length(float2(x - 0.185, p.y + 0.375)) - 0.026;
+                c = mix(c, float3(0.82, 0.46, 0.12), stitch);
+            } else {
+                // The edge of the opening is the one of build.py.
+                float edge = 0.075 + 0.085 * smoothstep(-1.2, 0.1, p.y);
+                valley = 1.0 - smoothstep(0.001, 0.006, abs(x - edge - 0.030));
+                stitch = (1.0 - smoothstep(0.0020, 0.0040, abs(x - edge - 0.042))) * step(0.36, fract(p.y * 30.0));
+                float pocket = box(p.xy * float2(sign(p.x), 1.0), float2(0.285, -0.46), float2(0.075, 0.022));
+                valley = max(valley, 1.0 - smoothstep(0.001, 0.006, abs(pocket)));
+                stitch = max(stitch, (1.0 - smoothstep(0.0020, 0.0040, abs(pocket - 0.011))) * step(0.36, fract((p.x + p.y) * 30.0)));
+                c = mix(c, s, stitch * 0.85 * step(p.y, 0.12));
+                button = length(float2(x - edge, fract(p.y * 3.4 + 0.1) / 3.4 - 0.147)) - 0.017;
+                button = p.y > 0.08 ? 1.0 : button;
+            }
+            c *= 1.0 - 0.55 * valley;
+            c = mix(c, c * 0.45, 1.0 - smoothstep(0.0, 0.007, button));
+            float3 brass = materialParams.fabric == 1 ? float3(0.80, 0.50, 0.16) : s;
+            c = mix(c, brass * (0.75 + 0.35 * smoothstep(-0.026, -0.004, button)), 1.0 - smoothstep(-0.003, 0.0, button));
+        }
+        c *= mix(0.55, 1.0, open);
+        material.baseColor.rgb = c;
+        material.roughness = materialParams.fabric == 4 ? 0.62 : 0.84;
+        material.sheenColor = c * 0.35 + 0.035;
+        material.ambientOcclusion = mix(0.4, 1.0, open);
+        float edge = 1.0 - clamp(dot(getWorldNormalVector(), getWorldViewVector()), 0.0, 1.0);
+        material.emissive = float4(materialParams.rim * edge * edge * edge * open, 0.0);
+    }
+}
