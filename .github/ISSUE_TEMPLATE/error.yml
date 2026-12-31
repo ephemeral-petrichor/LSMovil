@@ -1,0 +1,32 @@
+name: Reportar un error
+description: Algo de la aplicación no funciona
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: ¿Qué hiciste y qué pasó?
+      placeholder: |
+        1. Abrí...
+        2. Toqué...
+        3. Esperaba... pero...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Teléfono y versión de Android
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de LSMovil
+      description: Está en Perfil > Acerca de LSMovil
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas o registro (opcional)
+      description: Revisa que no muestren datos personales.

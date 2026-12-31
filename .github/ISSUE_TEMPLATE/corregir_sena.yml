@@ -1,0 +1,51 @@
+name: Corregir una seña
+description: Una seña está mal, es confusa o en tu región se hace de otra forma
+title: "Seña: "
+labels: ["señas"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias. Esta es la ayuda que más necesitamos. No hace falta saber programar y puedes responder solo lo que sepas.
+  - type: input
+    id: sign
+    attributes:
+      label: ¿Qué seña es?
+      placeholder: "Letra Q, número 9, Mamá..."
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: ¿Qué pasa?
+      options:
+        - Es incorrecta
+        - En mi región se hace de otra forma
+        - La animación no se entiende
+        - El texto no describe bien la seña
+        - La cámara la acepta mal o no la acepta
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: ¿Cómo debería ser?
+      description: Puedes agregar un video tuyo o un enlace. Sube solo videos en los que apareces tú o que tienen permiso.
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Estado o ciudad
+      description: Ayuda a registrar variantes.
+  - type: dropdown
+    id: who
+    attributes:
+      label: Tu relación con la LSM (opcional)
+      options:
+        - Persona sorda usuaria de la LSM
+        - Persona oyente que creció con la LSM
+        - Intérprete
+        - Docente
+        - Estudiante
+        - Otra
