@@ -21,4 +21,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "LSMovil"
 include(":app")
-include(":openCVLibrary3413")

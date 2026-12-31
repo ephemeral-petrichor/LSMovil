@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("com.google.gms.google-services")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services) apply false
+}
+
+// Accounts are optional: a fresh clone builds and runs without any Firebase project.
+val hasFirebase = file("google-services.json").exists()
+if (hasFirebase) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
+// Release signing lives outside the repository. See README, "Publicar una versión".
+val keystoreFile = rootProject.file("keystore.properties")
+val keystore = Properties().apply {
+    if (keystoreFile.exists()) keystoreFile.inputStream().use { load(it) }
 }
 
 android {
@@ -12,93 +25,103 @@ android {
         applicationId = "com.example.lsmovil"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 9
+        versionName = "3.4.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystore.getProperty("storeFile"))
+                storePassword = keystore.getProperty("storePassword")
+                keyAlias = keystore.getProperty("keyAlias")
+                keyPassword = keystore.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+        }
+    }
+
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
         }
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "11"
-    }
-
-    signingConfigs {
-        create("customDebug") {
-            storeFile = file("${System.getProperty("user.home")}/.android/debug.keystore")
-            storePassword = "android"
-            keyAlias = "AndroidDebugKey"
-            keyPassword = "android"
-        }
-    }
-
-    packaging {
-        resources {
-            excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE", "META-INF/LICENSE.txt", "META-INF/NOTICE", "META-INF/NOTICE.txt")
-        }
-        jniLibs {
-            useLegacyPackaging = false
-        }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
     }
 
     androidResources {
-        noCompress += listOf("tflite", "lite")
+        // The model is memory mapped, so it cannot be compressed inside the APK.
+        noCompress += listOf("task", "bin", "mp4")
     }
-    
-    buildFeatures {
-        mlModelBinding = true
-        buildConfig = true
+
+    packaging {
+        resources.excludes += setOf(
+            "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*"
+        )
+    }
+
+    lint {
+        warningsAsErrors = false
+        abortOnError = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.workingDir = projectDir
+            it.inputs.property("sheet", (System.getenv("SHEET") ?: "") + (System.getenv("SHEET_OUT") ?: ""))
+        }
     }
 }
 
 dependencies {
-
-    // TensorFlow Lite para detección LSM
-    implementation("org.tensorflow:tensorflow-lite:2.14.0")
-    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
-    implementation("org.tensorflow:tensorflow-lite-gpu:2.14.0")
-    implementation("org.tensorflow:tensorflow-lite-task-vision:0.4.4")
-    
-    // OpenCV para procesamiento de imágenes
-    implementation(project(":openCVLibrary3413"))
-
-    implementation(libs.play.services.base)
-
-    // AndroidX
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
+    implementation(libs.fragment)
     implementation(libs.constraintlayout)
+    implementation(libs.recyclerview)
+    implementation(libs.splashscreen)
+
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.mediapipe.vision)
+    implementation(libs.filament)
 
     implementation(platform(libs.firebase.bom))
-
-    implementation(libs.firebase.firestore)
-    implementation(libs.firebase.analytics)
     implementation(libs.firebase.auth)
-    implementation(libs.firebase.database)
-
-    implementation(libs.play.services.auth)
-
-    implementation(libs.glide)
+    implementation(libs.firebase.firestore)
     implementation(libs.credentials)
-    implementation(libs.credentials.play.services.auth)
+    implementation(libs.credentials.play)
     implementation(libs.googleid)
-    annotationProcessor(libs.glide.compiler)
 
     testImplementation(libs.junit)
+    testImplementation(libs.json)
+    testImplementation(libs.robolectric)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 }
