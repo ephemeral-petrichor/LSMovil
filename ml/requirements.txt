@@ -1,0 +1,7 @@
+mediapipe==1.5.0
+numpy
+opencv-python-headless
+scikit-learn==1.10.0
+joblib
+scipy
+torch
