@@ -1,0 +1,16 @@
+material {
+    name : backdrop, shadingModel : unlit, requires : [ uv0 ], culling : none,
+    parameters : [ { type : sampler2d, name : picture }, { type : float, name : light }, { type : float, name : calm } ]
+}
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        float3 c = texture(materialParams_picture, getUV0()).rgb;
+        // Darker toward the ground, where the interface goes.
+        c *= mix(1.0, 0.55, smoothstep(0.35, 0.0, getUV0().y) * materialParams.calm);
+        // The tone curve is applied later, so it is undone for a picture that is already final.
+        // Pure white would explode there, so it stops a little earlier.
+        c = min(c * 0.93, float3(0.90));
+        material.baseColor = float4(inverseTonemapSRGB(pow(c, float3(1.0 / 2.2))) * materialParams.light, 1.0);
+    }
+}

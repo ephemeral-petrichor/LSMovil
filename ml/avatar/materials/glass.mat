@@ -1,0 +1,15 @@
+// The lenses of the glasses: almost nothing from the front, and a reflection at the edges.
+material {
+    name : glass, shadingModel : lit, blending : transparent, culling : none, depthWrite : false,
+    parameters : [ { type : float3, name : rim } ]
+}
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        float edge = 1.0 - abs(dot(getWorldNormalVector(), getWorldViewVector()));
+        float a = 0.015 + 0.20 * edge * edge * edge;
+        material.baseColor = float4(float3(0.75, 0.88, 0.95) * a, a);
+        material.roughness = 0.08;
+        material.reflectance = 0.4;
+    }
+}

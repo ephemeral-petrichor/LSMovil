@@ -1,0 +1,114 @@
+// Skin of the face and the hands. Vertex color: x and y are masks, z is the open sky and w the side of the
+// palm. In the head, w = 1 are teeth and w = 0.5 the tongue.
+material {
+    name : skin, shadingModel : lit, requires : [ color ], variables : [ place ],
+    parameters : [
+        { type : float3, name : skin }, { type : float3, name : warm }, { type : float3, name : lips },
+        { type : float3, name : rim }, { type : float, name : hand }, { type : float, name : tint },
+        // Added all over the surface
+        { type : float, name : thick },
+        { type : float3[6], name : fingers }
+    ]
+}
+vertex {
+    void materialVertex(inout MaterialVertexInputs material) {
+        material.place = float4(getPosition().xyz, 1.0);
+        material.worldPosition.xyz += material.worldNormal * materialParams.thick;
+    }
+}
+fragment {
+    float hash(highp vec3 p) {
+        p = fract(p * float3(0.1031, 0.1030, 0.0973));
+        p += dot(p, p.yxz + 33.33);
+        return fract((p.x + p.y) * p.z);
+    }
+    float noise(highp vec3 x) {
+        highp vec3 i = floor(x), f = fract(x);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + float3(1, 0, 0)), f.x), mix(hash(i + float3(0, 1, 0)), hash(i + float3(1, 1, 0)), f.x), f.y),
+                   mix(mix(hash(i + float3(0, 0, 1)), hash(i + float3(1, 0, 1)), f.x), mix(hash(i + float3(0, 1, 1)), hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
+    }
+    // Tilts the normal by a height. The place is moved one pixel to each side, so nothing looks like blocks.
+    // Phones round small numbers to zero, so everything is measured in pixels.
+    float3 tilt(float here, float right, float up, float amount) {
+        highp vec3 n = getWorldGeometricNormalVector();
+        highp vec3 dx = dFdx(getWorldPosition()), dy = dFdy(getWorldPosition());
+        highp float pixels = 1.0 / max(max(length(dx), length(dy)), 0.00001);
+        dx *= pixels;
+        dy *= pixels;
+        highp vec3 a = cross(dy, n), b = cross(n, dx);
+        highp float area = dot(dx, a);
+        highp vec3 g = sign(area) * ((right - here) * a + (up - here) * b) * (amount * pixels);
+        highp vec3 bent = max(abs(area), 0.05) * n - g;
+        return normalize(bent * getWorldTangentFrame());
+    }
+    // Pores and the fine net of lines between them.
+    float pores(highp vec3 p) {
+        return noise(p) * 0.65 + noise(p * 2.3 + 11.0) * 0.35;
+    }
+    void material(inout MaterialInputs material) {
+        float4 m = getColor();
+        bool hand = materialParams.hand > 0.5;
+        float nail = hand ? smoothstep(0.83, 0.86, m.y) : 0.0;
+        float lip = hand ? 0.0 : min(m.y, 0.45) / 0.45 * step(m.y, 0.47);
+        // Up close the skin has a grain. From far it would only flicker.
+        highp vec3 p = variable_place.xyz * (hand ? 118.0 : 210.0);
+        highp vec3 px = dFdx(p), py = dFdy(p);
+        float near = 1.0 - smoothstep(0.22, 0.75, max(length(px), length(py)));
+        float grain = 0.5;
+        if (near > 0.0 && nail < 0.5) {
+            // Lips have lines from the inside to the outside instead of pores.
+            float3 way = float3(1.0, mix(1.0, 0.16, lip), 1.0);
+            grain = pores(p * way);
+            float amount = near * (hand ? 0.00040 : mix(0.00020, 0.0011, lip));
+            material.normal = tilt(grain, pores((p + px) * way), pores((p + py) * way), amount);
+        }
+        prepareMaterial(material);
+        float3 c = materialParams.skin;
+        float open = m.z;
+        float rough = 0.50, inside = 0.0, coat = 0.0;
+        if (hand) {
+            // Palms are lighter, and redder where the blood is close.
+            float3 palm = mix(c, float3(0.86, 0.50, 0.38), 0.30);
+            c = mix(c, palm, m.w * 0.75);
+            c = mix(c, materialParams.warm, smoothstep(0.55, 0.80, m.y) * 0.25 * (1.0 - nail));
+            // x says which finger, y how far along it. Nails are above 0.85: 0.88 the free edge, 1 the pale moon.
+            int f = int(m.x * 5.0 + 0.5);
+            float t = smoothstep(0.02, 0.55, m.y) * materialParams.tint;
+            c = mix(c, materialParams.fingers[f], f == 0 ? 0.0 : t);
+            float3 plate = mix(c, float3(1.0, 0.80, 0.74), 0.42);
+            plate = mix(plate, float3(0.98, 0.93, 0.88), 0.62 * (1.0 - smoothstep(0.885, 0.925, m.y)) + 0.16 * smoothstep(0.955, 0.99, m.y));
+            c = mix(c, plate, nail);
+            rough = mix(0.54, 0.20, nail);
+            coat = nail;
+        } else {
+            c = mix(c, materialParams.warm, m.x * 0.55);
+            c = mix(c, materialParams.lips, lip * 0.75);
+            c = mix(c, c * 0.12, smoothstep(0.52, 0.95, m.y));
+            rough = mix(rough, 0.36, lip);
+            // Both masks at once are the inside of the mouth.
+            inside = smoothstep(0.35, 0.80, m.x * m.y);
+            c = mix(c, float3(0.055, 0.008, 0.010), inside);
+        }
+        // Skin is never of one single color.
+        c *= mix(1.0, 0.955 + 0.09 * grain, near * (1.0 - nail));
+        // Light that goes through the skin keeps the shadows warm. Between the lips there is only shadow.
+        float3 deep = c * c * float3(0.85, 0.62, 0.52) + c * float3(0.22, 0.09, 0.06);
+        deep = mix(deep, c * float3(0.30, 0.14, 0.13), lip);
+        material.baseColor.rgb = mix(deep, c, smoothstep(0.15, 0.95, open));
+        material.roughness = rough + (grain - 0.5) * 0.16 * near;
+        material.reflectance = 0.42;
+        if (!hand && m.w > 0.25) {
+            // Deep in the mouth there is no light.
+            float light = smoothstep(0.0, 0.30, open);
+            material.baseColor.rgb = (m.w > 0.75 ? float3(0.86, 0.80, 0.70) : float3(0.50, 0.13, 0.12)) * mix(0.32, 1.0, light);
+            material.roughness = m.w > 0.75 ? 0.18 : 0.32;
+            grain = 0.5;
+        }
+        material.clearCoat = coat * 0.7;
+        material.clearCoatRoughness = 0.10;
+        material.ambientOcclusion = !hand && m.w > 0.25 ? 0.8 : mix(0.45, 1.0, open);
+        float edge = 1.0 - clamp(dot(getWorldNormalVector(), getWorldViewVector()), 0.0, 1.0);
+        material.emissive = float4(materialParams.rim * edge * edge * edge * mix(0.08, 1.0, smoothstep(0.15, 0.90, open)) * (1.0 - inside) * (1.0 - 0.9 * lip), 0.0);
+    }
+}

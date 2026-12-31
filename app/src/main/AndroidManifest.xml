@@ -2,106 +2,67 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    
-    <!-- Permisos para captura de dataset y detección LSM -->
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
-    
-    <!-- Características de cámara -->
+    <!-- Only for the optional account. Camera images never leave the phone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <uses-feature
-        android:name="android.hardware.camera"
-        android:required="false" />
-    <uses-feature
-        android:name="android.hardware.camera.autofocus"
+        android:name="android.hardware.camera.any"
         android:required="false" />
 
     <application
+        android:name=".LsmApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/icono"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/icono"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Base.Theme.App"
-        tools:targetApi="31">
+        android:theme="@style/Theme.LSMovil"
+        tools:targetApi="35">
 
         <activity
-            android:name=".Principal"
+            android:name=".ui.MainActivity"
             android:exported="true"
-            android:screenOrientation="portrait"/>
-        <activity
-            android:name=".ForgotPasswordActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-        <activity
-            android:name=".SignUpActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-
-        <!-- MainActivity es ahora la pantalla inicial -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:screenOrientation="portrait">
+            android:theme="@style/Theme.LSMovil.Start">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.onboarding.OnboardingActivity" android:exported="false" />
+        <activity android:name=".ui.lesson.LessonActivity" android:exported="false" />
+        <activity android:name=".ui.explore.SignActivity" android:exported="false" />
+        <activity android:name=".ui.practice.PracticeActivity" android:exported="false" />
+        <activity
+            android:name=".ui.account.AccountActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.profile.AboutActivity" android:exported="false" />
+        <activity android:name=".ui.together.PairActivity" android:exported="false" />
+        <activity android:name=".ui.rewards.WardrobeActivity" android:exported="false" />
+        <activity android:name=".ui.rewards.CollectionActivity" android:exported="false" />
+        <activity android:name=".ui.practice.FlashActivity" android:exported="false" />
+        <activity
+            android:name=".ui.together.WriteMessageActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.together.ReadMessageActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name=".Inicio"
+        <!-- Lends the videos made here to the app chosen in the share sheet, and nothing else. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
             android:exported="false"
-            android:screenOrientation="portrait"/>
-
-        <activity
-            android:name=".SoporteActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-        <activity
-            android:name=".AcercaActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-        <activity
-            android:name=".ConfiguracionActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-        <activity
-            android:name=".AprenderActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-        <activity
-            android:name=".AbecedarioActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-        <activity
-            android:name=".NumerosActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
-        
-        <!-- Actividad para traducir señas LSM en tiempo real -->
-        <activity
-            android:name=".TraducirActivity"
-            android:exported="false"
-            android:screenOrientation="landscape"
-            android:theme="@style/Base.Theme.App" />
-
-        <!-- Actividad para practicar señas LSM con validación en tiempo real -->
-        <activity
-            android:name=".PracticarActivity"
-            android:exported="false"
-            android:screenOrientation="landscape"
-            android:theme="@style/Base.Theme.App" />
-
-        <meta-data
-            android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
     </application>
-
 </manifest>

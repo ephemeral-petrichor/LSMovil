@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Side margin of every screen. It grows on tablets so lines stay readable. -->
+    <dimen name="side">20dp</dimen>
+    <!-- The cells of a grid bring 8dp of their own. -->
+    <dimen name="side_grid">12dp</dimen>
+    <dimen name="stage_height">260dp</dimen>
+    <dimen name="hero_text_top">224dp</dimen>
+    <dimen name="grid_cell">108dp</dimen>
+    <dimen name="option_gap">5dp</dimen>
+    <dimen name="moment_height">112dp</dimen>
+    <dimen name="touch">52dp</dimen>
+    <dimen name="option_sign_height">170dp</dimen>
+    <dimen name="person_card">260dp</dimen>
+    <dimen name="person_gap">12dp</dimen>
+</resources>

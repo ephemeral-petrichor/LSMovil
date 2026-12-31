@@ -1,21 +1,29 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Readable crash reports.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# MediaPipe calls Java from native code and reads its protos by reflection.
+-keep class com.google.mediapipe.** { *; }
+-keep class com.google.protobuf.** { *; }
+-dontwarn com.google.mediapipe.**
+-dontwarn com.google.protobuf.**
+# The logger inside MediaPipe finds its caller by class name on the stack.
+-keep class com.google.common.flogger.** { *; }
+-dontwarn com.google.common.flogger.**
+# Annotation processors that MediaPipe references but never uses at run time.
+-dontwarn javax.lang.model.**
+-dontwarn com.google.auto.value.**
+-dontwarn autovalue.shaded.**
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Google sign-in through Credential Manager is found by name.
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# A lesson in progress is saved with Java serialization.
+-keepclassmembers class com.example.lsmovil.domain.** implements java.io.Serializable {
+    static final long serialVersionUID;
+    <fields>;
+}
+
+# Filament calls Java from native code: finished buffers, fields of its options and its own exceptions.
+-keep class com.google.android.filament.** { *; }

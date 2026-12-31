@@ -8,7 +8,7 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
+build/
 /captures
 .externalNativeBuild
 .cxx
@@ -26,3 +26,13 @@ google-services.json
 *.keystore
 *.jks
 !debug.keystore
+keystore.properties
+
+# Training data and intermediate results
+ml/landmarks/
+ml/words/
+__pycache__/
+ml/*.bin
+
+# Local agent tooling
+.atl/

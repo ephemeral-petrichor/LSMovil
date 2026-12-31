@@ -1,0 +1,65 @@
+material {
+    name : eye, shadingModel : lit, variables : [ place, eyeView ],
+    parameters : [ { type : float3, name : iris }, { type : float, name : size } ]
+}
+vertex {
+    void materialVertex(inout MaterialVertexInputs material) {
+        material.place = float4(getPosition().xyz, 1.0);
+        // Where the viewer is, in the space of the eye.
+        float3 to = normalize(getWorldCameraPosition() - material.worldPosition.xyz);
+        float4x4 m = getWorldFromModelMatrix();
+        material.eyeView = float4(dot(to, m[0].xyz), dot(to, m[1].xyz), dot(to, m[2].xyz), 0.0);
+    }
+}
+fragment {
+    float hash(highp vec3 p) {
+        p = fract(p * float3(0.1031, 0.1030, 0.0973));
+        p += dot(p, p.yxz + 33.33);
+        return fract((p.x + p.y) * p.z);
+    }
+    float noise(highp vec3 x) {
+        highp vec3 i = floor(x), f = fract(x);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + float3(1, 0, 0)), f.x), mix(hash(i + float3(0, 1, 0)), hash(i + float3(1, 1, 0)), f.x), f.y),
+                   mix(mix(hash(i + float3(0, 0, 1)), hash(i + float3(1, 0, 1)), f.x), mix(hash(i + float3(0, 1, 1)), hash(i + float3(1, 1, 1)), f.x), f.y), f.z);
+    }
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        float3 p = normalize(variable_place.xyz);
+        float r = acos(clamp(p.z, -1.0, 1.0));
+        float R = 0.50, pupil = 0.19;
+        // The iris is behind the cornea, so it moves a little when it is seen from the side.
+        float3 view = normalize(variable_eyeView.xyz);
+        float2 q = p.xy - view.xy * 0.085 * smoothstep(R, 0.0, r);
+        float d = asin(clamp(length(q), 0.0, 1.0));
+        float2 ray = q / max(length(q), 0.001);
+        // Fibers from the pupil to the edge, thick ones over thin ones.
+        float fibers = noise(float3(ray * 11.0, d * 2.0)) * 0.55 + noise(float3(ray * 26.0, d * 4.0)) * 0.45;
+        float crypts = smoothstep(0.60, 0.82, noise(float3(ray * 5.0, d * 7.0 + 3.0)));
+        float glow = smoothstep(0.15, -0.45, p.y) * 0.9 + 0.55;
+        float3 iris = materialParams.iris * (0.45 + 1.10 * fibers) * glow;
+        iris *= 1.0 - 0.45 * crypts * smoothstep(0.24, 0.34, d);
+        // A warmer ring around the pupil.
+        float ring = smoothstep(pupil, pupil + 0.05, d) * (1.0 - smoothstep(0.27, 0.36, d + fibers * 0.05));
+        iris = mix(iris, iris * float3(1.7, 1.15, 0.7) + float3(0.025, 0.010, 0.0), ring * 0.7);
+        iris = mix(iris, materialParams.iris * 0.12, smoothstep(R - 0.12, R - 0.01, r));
+        iris = mix(iris, float3(0.004), 1.0 - smoothstep(pupil, pupil + 0.025, d));
+        // Veins that come from the corners.
+        float corner = smoothstep(0.75, 1.35, r);
+        float vein = smoothstep(0.075, 0.0, abs(noise(float3(p.y * 13.0, p.x * 4.0, 2.0)) - 0.5)) * corner;
+        float3 white = mix(float3(0.93, 0.93, 0.92), float3(0.84, 0.66, 0.62), smoothstep(0.9, 1.5, r));
+        white = mix(white, float3(0.78, 0.36, 0.32), vein * 0.35);
+        float3 c = mix(iris, white, smoothstep(R - 0.015, R + 0.025, r));
+        // The upper lid throws a soft shadow.
+        c *= mix(0.40, 1.0, smoothstep(0.42, 0.12, p.y));
+        material.baseColor.rgb = c;
+        material.roughness = 0.32;
+        material.clearCoat = 1.0;
+        material.clearCoatRoughness = 0.14;
+        // A drawn sparkle, so that the look is alive under any light.
+        float2 h = p.xy - float2(-0.15, 0.17);
+        float2 h2 = p.xy - float2(0.16, -0.20);
+        float spark = (1.0 - smoothstep(0.045, 0.070, length(h))) + 0.25 * (1.0 - smoothstep(0.025, 0.050, length(h2)));
+        material.emissive = float4(float3(spark) * step(0.0, p.z), 0.0);
+    }
+}
