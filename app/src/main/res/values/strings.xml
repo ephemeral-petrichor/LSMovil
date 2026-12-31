@@ -415,7 +415,7 @@
     <string name="about_data_title">Datos y materiales</string>
     <string name="about_data">Las animaciones y los modelos se obtuvieron a partir de estos conjuntos de datos, publicados con licencia CC BY 4.0. Los procesamos y modificamos. Sus autores no respaldan esta aplicación.\n\nAlfabeto estático de la LSM, Ricardo Morfín. Zenodo 10067509.\n\nLetras dinámicas de la LSM, Navarrete-López y Lopez-Nava. Zenodo 19154645.\n\nMSL-150, Armando de Jesús Becerril Carrillo, Universidad Anáhuac México. Zenodo 17783312.\n\nLas descripciones de las señas son propias y se contrastaron con el diccionario Manos con Voz. La expresión de la cara se tomó del Diccionario de Lengua de Señas Mexicana de la Ciudad de México (2017) y de la Gramática de la Lengua de Señas Mexicana de Miroslava Cruz Aldrete (2008).\n\nPersonaje en 3D: cabeza a partir de Human Base Meshes, Blender Studio, CC0. Manos a partir de WebXR Input Profiles, copyright (c) 2019 Amazon, licencia MIT.\n\nTipografía Lexend, licencia SIL OFL 1.1. Iconos Material Symbols, MediaPipe y Filament, licencia Apache 2.0.</string>
     <string name="about_code">Ver el código en GitHub</string>
-    <string name="about_code_url" translatable="false">https://github.com/alan-are/LSMovil</string>
+    <string name="about_code_url" translatable="false">https://github.com/ephemeral-petrichor/LSMovil</string>
     <string name="no_browser">No hay una aplicación para abrir el enlace</string>
 
     <!-- Wardrobe -->

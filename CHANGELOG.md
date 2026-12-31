@@ -17,6 +17,10 @@ Las versiones 2.0.0 a 3.4.1 se desarrollaron seguidas y entraron juntas al repos
 
 ## [Sin publicar]
 
+### Corregido
+
+- El enlace al código apunta a la dirección actual del repositorio.
+
 ### Pendiente
 
 - Revisión del contenido por personas sordas usuarias de la LSM.

@@ -15,7 +15,7 @@
 
 Nació como proyecto modular en la Universidad de Guadalajara (2025B) y es software libre.
 
-> **Falta la revisión de personas sordas.** Ninguna persona sorda usuaria de la LSM ha validado todavía el contenido. Es la contribución que más necesitamos. Si ves una seña incorrecta o conoces otra variante, [cuéntanos](https://github.com/alan-are/LSMovil/issues/new/choose).
+> **Falta la revisión de personas sordas.** Ninguna persona sorda usuaria de la LSM ha validado todavía el contenido. Es la contribución que más necesitamos. Si ves una seña incorrecta o conoces otra variante, [cuéntanos](https://github.com/ephemeral-petrichor/LSMovil/issues/new/choose).
 
 **Contenido:** [Qué puedes hacer](#qué-puedes-hacer) · [Qué se aprende](#qué-se-aprende) · [Cómo te revisa la cámara](#cómo-te-revisa-la-cámara) · [Límites](#límites) · [Instalar](#instalar) · [Desarrollo](#desarrollo) · [Documentación](#documentación) · [Equipo](#equipo)
 
@@ -97,7 +97,7 @@ Todavía no hay una versión publicada para descargar. Por ahora se compila desd
 Necesitas JDK 17, el SDK de Android 35 y un teléfono o emulador con Android 7.0 o posterior.
 
 ```bash
-git clone https://github.com/alan-are/LSMovil.git
+git clone https://github.com/ephemeral-petrichor/LSMovil.git
 cd LSMovil
 ./gradlew installDebug
 ```
@@ -189,7 +189,7 @@ Lo que más ayuda es **revisar señas**, y no hace falta saber programar. La gu�
 
 ## Equipo
 
-- Alan Raul Arellano Gonzalez ([@alan-are](https://github.com/alan-are))
+- Alan Raul Arellano Gonzalez ([@ephemeral-petrichor](https://github.com/ephemeral-petrichor))
 - Alberto Leonel Mejía Hernández
 - Diego Alejandro Guzmán Paniagua ([@MrBreadWater73](https://github.com/MrBreadWater73))
 
