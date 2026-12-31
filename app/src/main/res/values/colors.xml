@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand: the blue, teal and green of the mascot. Use theme roles in layouts, not these. -->
+    <color name="md_primary">#17568C</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#D3E6F8</color>
+    <color name="md_on_primary_container">#08304F</color>
+    <color name="md_secondary">#0B6A71</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#C6ECEE</color>
+    <color name="md_on_secondary_container">#043B40</color>
+    <color name="md_tertiary">#1E7A3E</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#CDEFD4</color>
+    <color name="md_on_tertiary_container">#07371A</color>
+    <color name="md_error">#B3261E</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FBE0DC</color>
+    <color name="md_on_error_container">#5C130E</color>
+    <color name="md_surface">#F6F9FC</color>
+    <color name="md_on_surface">#13202C</color>
+    <color name="md_surface_variant">#DCE6EF</color>
+    <color name="md_on_surface_variant">#445567</color>
+    <color name="md_outline">#6A7D90</color>
+    <color name="md_outline_variant">#C3D0DC</color>
+    <color name="md_container_lowest">#FFFFFF</color>
+    <color name="md_container_low">#F0F5FA</color>
+    <color name="md_container">#E9F0F6</color>
+    <color name="md_container_high">#E2EAF2</color>
+    <color name="md_container_highest">#DAE4ED</color>
+    <color name="md_inverse_surface">#223040</color>
+    <color name="md_on_inverse_surface">#ECF2F8</color>
+    <color name="md_inverse_primary">#8FC4F2</color>
+
+    <!-- The stage: signs always perform on it, in both themes. -->
+    <color name="stage">#0E2A47</color>
+    <color name="stage_high">#1B3D60</color>
+    <color name="on_stage">#F2F7FC</color>
+    <color name="on_stage_muted">#A9C0D6</color>
+    <color name="hand">#DCE9F5</color>
+    <color name="signer_shirt">#2F6E8F</color>
+    <color name="signer_hair">#173B5C</color>
+
+    <!-- One color per finger, everywhere in the app. -->
+    <color name="finger_thumb">#FFC533</color>
+    <color name="finger_index">#FF7A6B</color>
+    <color name="finger_middle">#57D27E</color>
+    <color name="finger_ring">#56AEFF</color>
+    <color name="finger_pinky">#B99AFF</color>
+    <!-- The same hues with enough contrast for words on a surface. -->
+    <color name="finger_thumb_text">#855600</color>
+    <color name="finger_index_text">#B2372A</color>
+    <color name="finger_middle_text">#1A7439</color>
+    <color name="finger_ring_text">#1763B0</color>
+    <color name="finger_pinky_text">#6A3CBC</color>
+</resources>

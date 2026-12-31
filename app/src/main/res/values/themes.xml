@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LSMovil" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/md_inverse_primary</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/md_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/md_on_tertiary_container</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
+        <item name="android:colorBackground">@color/md_surface</item>
+        <item name="colorOnBackground">@color/md_on_surface</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/md_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/md_on_inverse_surface</item>
+        <item name="colorSurfaceContainerLowest">@color/md_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_container_low</item>
+        <item name="colorSurfaceContainer">@color/md_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_container_highest</item>
+
+        <item name="textAppearanceDisplaySmall">@style/Type.Display</item>
+        <item name="textAppearanceHeadlineSmall">@style/Type.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/Type.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/Type.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/Type.LabelLarge</item>
+        <item name="textAppearanceBodyLarge">@style/Type.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/Type.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/Type.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/Type.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/Type.LabelMedium</item>
+
+        <item name="shapeAppearanceCornerMedium">@style/Shape.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/Shape.Large</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+    </style>
+
+    <style name="Theme.LSMovil.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/stage</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.LSMovil</item>
+    </style>
+
+    <style name="Shape.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="Shape.Large" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Color marks the selection. Without the check mark the row does not jump. -->
+    <style name="Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="checkedIconVisible">false</item>
+        <item name="chipStartPadding">4dp</item>
+        <item name="chipEndPadding">4dp</item>
+    </style>
+    <!-- Main action of a screen: full width and comfortable to hit. -->
+    <style name="Button.Main" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAppearance">?textAppearanceTitleMedium</item>
+    </style>
+    <style name="Button.Quiet" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Button.OnStage" parent="Button.Main">
+        <item name="backgroundTint">@color/finger_thumb</item>
+        <item name="android:textColor">#0E2A47</item>
+        <item name="iconTint">#0E2A47</item>
+    </style>
+    <!-- Buttons that sit on the stage. -->
+    <style name="Button.Stage" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">@color/stage_icon</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+</resources>

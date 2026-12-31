@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LSMovil</string>
+
+    <!-- Navigation -->
+    <string name="nav_path">Ruta</string>
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_spell">Deletrear</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="back">Volver</string>
+    <string name="close">Cerrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="next">Continuar</string>
+
+    <!-- Signs -->
+    <string name="letter_name">Letra %1$s</string>
+    <string name="number_name">Número %1$s</string>
+    <string name="tile_description">%1$s, %2$s</string>
+    <string-array name="mastery">
+        <item>sin practicar</item>
+        <item>recién aprendida</item>
+        <item>la recuerdas de un día a otro</item>
+        <item>la recuerdas por unos días</item>
+        <item>la recuerdas por semanas</item>
+        <item>dominada</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <plurals name="week_description">
+        <item quantity="one">Practicaste %1$d día esta semana</item>
+        <item quantity="many">Practicaste %1$d días esta semana</item>
+        <item quantity="other">Practicaste %1$d días esta semana</item>
+    </plurals>
+    <string name="player_pause">Pausar</string>
+    <string name="player_play">Reproducir</string>
+    <string name="player_replay">Ver de nuevo</string>
+    <string name="player_slow">Cámara lenta</string>
+    <string name="player_mirror">Ver con la otra mano</string>
+    <string name="player_zoom">Acercar las manos</string>
+    <string name="player_own">Ver como quien hace la seña</string>
+    <string name="player_turn_hint">Arrastra para girar</string>
+    <string name="moment_n">Momento %1$d de %2$d</string>
+    <string name="player_description">Dibujo de la seña</string>
+    <string name="pose_missing">Esta seña todavía no tiene animación</string>
+
+    <!-- Home -->
+    <string name="home_title">Tu ruta</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="many">%1$d días seguidos</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+    <plurals name="practice_days">
+        <item quantity="one">Llevas %1$d día de práctica</item>
+        <item quantity="many">Llevas %1$d días de práctica</item>
+        <item quantity="other">Llevas %1$d días de práctica</item>
+    </plurals>
+    <string name="streak_none">Hoy puedes empezar</string>
+    <string name="goal_progress">Hoy: %1$d de %2$d respuestas</string>
+    <string name="goal_done">Meta de hoy cumplida: %1$d respuestas</string>
+    <string name="next_lesson">Sigue con %1$s</string>
+    <string name="next_lesson_first">Empieza con %1$s</string>
+    <string name="next_lesson_detail">Lección %1$d de %2$d: %3$s</string>
+    <string name="start_lesson">Empezar lección</string>
+    <string name="path_done">Conoces todas las señas</string>
+    <string name="path_done_detail">Ahora toca que no se te olviden. Un repaso corto cada pocos días basta.</string>
+    <string name="start_review">Repasar</string>
+    <plurals name="review_due">
+        <item quantity="one">Repasar %1$d seña pendiente</item>
+        <item quantity="many">Repasar %1$d señas pendientes</item>
+        <item quantity="other">Repasar %1$d señas pendientes</item>
+    </plurals>
+    <string name="lesson_only">Lección</string>
+    <string name="lesson_n">Lección %1$d</string>
+    <string name="lesson_description">%1$s, lección %2$d</string>
+    <string name="unit_description">%1$s, %2$d de %3$d señas aprendidas</string>
+
+    <!-- Explore -->
+    <string name="explore_title">Explorar señas</string>
+    <string name="search_hint">Buscar una seña</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_letters">Letras</string>
+    <string name="filter_numbers">Números</string>
+    <string name="filter_words">Palabras</string>
+    <string name="search_empty">No encontramos “%1$s”</string>
+    <string name="search_empty_detail">Prueba con otra palabra, o deletréala con el alfabeto.</string>
+
+    <!-- Sign detail -->
+    <string name="detail_how">Cómo se hace</string>
+    <string name="detail_face">La cara</string>
+    <string name="detail_face_calm">Esta seña no lleva un gesto propio. Al conversar, la cara cambia con lo que quieres decir: por ejemplo, cuando preguntas.</string>
+    <string name="detail_face_unknown">No encontramos una descripción publicada de la cara en esta seña, así que aquí queda neutra. Fíjate en cómo la hacen las personas sordas.</string>
+    <string name="detail_source">Fuente: %1$s</string>
+    <string name="detail_word_note">Hay variantes según la región: si una persona sorda la hace distinta, aprende de ella.</string>
+    <string name="detail_similar">No la confundas con</string>
+    <string name="detail_progress">Tu avance</string>
+    <string name="section_open">Desplegar</string>
+    <string name="section_close">Plegar</string>
+    <string name="section_is_open">Desplegada</string>
+    <string name="section_is_closed">Plegada</string>
+    <string name="section_count">%1$s (%2$d)</string>
+    <string name="detail_read">Al verla</string>
+    <string name="detail_make">Al hacerla</string>
+    <string name="detail_practice">Practicar con la cámara</string>
+    <string name="detail_previous">Anterior</string>
+    <string name="detail_next">Siguiente</string>
+
+    <string name="pair">%1$s: %2$s</string>
+
+    <!-- Lesson -->
+    <string name="question_meaning">¿Qué significa?</string>
+    <string name="question_which">¿Cuál es %1$s?</string>
+    <string name="question_word">¿Qué palabra se deletrea?</string>
+    <string name="the_letter">la letra %1$s</string>
+    <string name="the_number">el número %1$s</string>
+    <string name="the_word">“%1$s”</string>
+    <string name="option_n">Opción %1$d</string>
+    <string name="right">Correcto</string>
+    <string name="right_retry">Ahora sí</string>
+    <string name="wrong">Era %1$s</string>
+    <string name="wrong_detail">La volverás a ver antes de terminar.</string>
+    <string name="leave_title">¿Salir de la lección?</string>
+    <string name="leave_message">Lo que ya respondiste queda guardado.</string>
+    <string name="leave">Salir</string>
+    <string name="stay">Seguir aquí</string>
+    <string name="lesson_done">Lección terminada</string>
+    <string name="review_done">Repaso terminado</string>
+    <string name="lesson_score">%1$d de %2$d a la primera</string>
+    <string name="lesson_perfect">Todo a la primera</string>
+    <string name="lesson_missed">Para volver a ver</string>
+    <string name="lesson_goal_left">Te faltan %1$d respuestas para tu meta de hoy.</string>
+    <string name="lesson_goal_done">Ya cumpliste tu meta de hoy.</string>
+    <string name="achievement_new">Lo lograste: %1$s</string>
+    <string name="back_to_path">Volver a la ruta</string>
+    <string name="empty_review">Todavía no hay señas para repasar</string>
+    <string name="empty_review_detail">Termina tu primera lección y aquí aparecerán cuando toque recordarlas.</string>
+
+    <!-- Camera practice -->
+    <string name="practice_title">Haz %1$s</string>
+    <string name="practice_hold">Mantén la seña</string>
+    <string name="practice_release">Bien. Baja la mano y repítela</string>
+    <string name="practice_done">Listo, te salió</string>
+    <string name="practice_reps">%1$d de %2$d repeticiones</string>
+    <string name="practice_skip">Ahora no puedo usar la cámara</string>
+    <string name="practice_skip_one">Saltar esta seña</string>
+    <string name="practice_again">Practicar otra vez</string>
+    <string name="hint_no_hand">Muestra tu mano a la cámara</string>
+    <string name="hint_too_far">Acerca un poco la mano</string>
+    <string name="hint_too_close">Aleja un poco la mano</string>
+    <string name="hint_out_of_frame">Centra la mano, se sale de la imagen</string>
+    <string name="hint_extend">Estira el dedo %1$s</string>
+    <string name="hint_bend">Dobla el dedo %1$s</string>
+    <string name="hint_thumb_out">Separa el pulgar</string>
+    <string name="hint_thumb_in">Acerca el pulgar a la palma</string>
+    <string name="hint_spread">Separa los dedos</string>
+    <string name="hint_join">Junta los dedos</string>
+    <string name="hint_point_up">Apunta la mano hacia arriba</string>
+    <string name="hint_point_down">Apunta la mano hacia abajo</string>
+    <string name="hint_point_side">Gira la mano hacia un lado</string>
+    <string name="hint_move">La forma va bien. Ahora haz el movimiento</string>
+    <string name="hint_almost">Casi. Compárala con el modelo</string>
+    <string name="hint_show_face">Apoya el teléfono y aléjate hasta que se vean tu cara y tus manos</string>
+    <string name="hint_step_back">Aléjate un poco para que quepan tus manos</string>
+    <string name="hint_other_hand">Muestra también la otra mano</string>
+    <string name="hint_higher">Sube la mano</string>
+    <string name="hint_lower">Baja la mano</string>
+    <string name="hint_closer">Acerca la mano al centro del cuerpo</string>
+    <string name="hint_apart">Separa la mano hacia un lado</string>
+    <string name="hint_palm_out">Gira la palma hacia la cámara</string>
+    <string name="hint_palm_in">Gira la palma hacia ti</string>
+
+    <!-- Camera -->
+    <string name="camera_switch">Cambiar de cámara</string>
+    <string name="camera_needed">Activa la cámara para practicar</string>
+    <string name="camera_needed_detail">La imagen se analiza en tu teléfono. No se graba ni se envía.</string>
+    <string name="camera_allow">Permitir cámara</string>
+    <string name="camera_settings">Abrir ajustes</string>
+    <string name="camera_blocked_detail">El permiso está desactivado. Puedes activarlo en los ajustes del teléfono.</string>
+    <string name="camera_error">No se pudo abrir la cámara</string>
+    <string name="camera_error_detail">Puede que otra aplicación la esté usando.</string>
+    <string name="camera_none">Este dispositivo no tiene cámara</string>
+    <string name="camera_none_detail">Puedes seguir aprendiendo con las lecciones y el diccionario.</string>
+    <string name="tracker_error">No se pudo iniciar el reconocimiento</string>
+    <string name="tracker_error_detail">Vuelve a intentarlo. Si pasa de nuevo, reinicia la aplicación.</string>
+    <string name="retry">Reintentar</string>
+    <string name="camera_loading">Preparando la cámara</string>
+
+    <!-- Spell -->
+    <string name="spell_free">Libre</string>
+    <string name="spell_challenge">Reto</string>
+    <string name="spell_help">Mantén cada letra un momento</string>
+    <string name="spell_space">Espacio</string>
+    <string name="spell_delete">Borrar letra</string>
+    <string name="spell_clear">Borrar todo</string>
+    <string name="spell_cleared">Texto borrado</string>
+    <string name="undo">Deshacer</string>
+    <string name="spell_word_done">Deletreaste %1$s</string>
+    <string name="spell_other">Otra palabra</string>
+    <string name="spell_model">Ver la seña</string>
+    <string name="spell_model_hide">Ocultar la seña</string>
+    <string name="spell_letter_now">Letra %1$s, %2$d de %3$d</string>
+    <string name="spell_missing">El deletreo no está disponible</string>
+    <string name="spell_missing_detail">Esta versión se compiló sin los modelos de letras.</string>
+
+    <!-- Together -->
+    <string name="nav_together">Juntos</string>
+    <string name="together_title">Juntos</string>
+    <string name="together_intro">Las señas son para conversar</string>
+    <string name="pair_card">Una persona hace la seña y la otra adivina cuál es. Solo necesitan un teléfono.</string>
+    <string name="pair_open">Jugar frente a frente</string>
+    <string name="together_far">A distancia</string>
+    <string name="write_title">Enviar un mensaje en señas</string>
+    <string name="write_detail">Escribe algo corto y mándalo deletreado, como código o video.</string>
+    <string name="read_title">Leer un mensaje</string>
+    <string name="read_detail">Pega el código que te mandaron y descubre qué dice.</string>
+    <string name="video_title">Compartir una seña en video</string>
+    <string name="video_help">Elige una seña del diccionario y toca el botón de compartir.</string>
+    <string name="deaf_title">Al conversar con una persona sorda</string>
+    <string name="deaf_1">Mírala a la cara. Si apartas la vista, puede parecer que la conversación terminó.</string>
+    <string name="deaf_2">Si no te está viendo, tócale el hombro con suavidad.</string>
+    <string name="deaf_3">Háblale a ella, aunque haya intérprete.</string>
+    <string name="deaf_4">Usa la cara y el cuerpo. Ahí se nota si preguntas, bromeas o hablas en serio.</string>
+    <string name="deaf_source">Basado en las recomendaciones de trato del CONADIS.</string>
+
+    <string name="pair_title">Frente a frente</string>
+    <string name="pair_setup_title">¿Con qué señas quieren jugar?</string>
+    <string name="pair_setup_detail">Son ocho señas y se turnan en cada una. El resultado es de los dos.</string>
+    <string name="pool_known">Las que ya practiqué</string>
+    <string name="pair_start">Empezar</string>
+    <string name="pair_first">Persona 1</string>
+    <string name="pair_second">Persona 2</string>
+    <string name="pair_ready">%1$s: te toca hacer la seña</string>
+    <string name="pair_ready_detail">Toma el teléfono. %1$s no debe ver la pantalla.</string>
+    <string name="pair_see">Ver mi seña</string>
+    <string name="pair_sign_detail">Hazla frente a la otra persona, sin decir la respuesta.</string>
+    <string name="pair_signed">Ya la hice</string>
+    <string name="pair_guess">%1$s: ¿qué seña viste?</string>
+    <string name="pair_guess_detail">Pueden repetirla las veces que necesiten.</string>
+    <string name="pair_right">Se entendieron: era %1$s</string>
+    <string name="pair_right_detail">Ahora hagan la seña a la vez y compárenla con el modelo.</string>
+    <string name="pair_wrong">Era %1$s</string>
+    <string name="pair_wrong_detail">Mírenla juntos y busquen qué cambió. Puede haber sido la forma, el lugar o el movimiento.</string>
+    <string name="pair_done">%1$d de %2$d señas entendidas</string>
+    <string name="pair_done_all">Se entendieron en todo.</string>
+    <string name="pair_done_detail">Repasen las que faltaron y prueben otra vez.</string>
+    <string name="pair_again">Jugar otra vez</string>
+
+    <string name="write_hint">Tu mensaje</string>
+    <string name="write_help">Solo letras y espacios. Los acentos no se deletrean.</string>
+    <string name="write_only_letters">Los números y signos se quitan: aquí solo se deletrean letras.</string>
+    <string name="write_preview">Así se verá</string>
+    <string name="write_send_code">Enviar como código</string>
+    <string name="write_send_code_detail">Quien lo reciba lo lee en LSMovil y comprueba si acertó.</string>
+    <string name="write_send_video">Enviar como video</string>
+    <string name="write_send_video_detail">Se puede ver sin tener la aplicación. El video no muestra la respuesta.</string>
+    <string name="message_text">Te mandé un mensaje en Lengua de Señas Mexicana. Para leerlo, abre LSMovil, entra a Juntos, toca «Leer un mensaje» y pega este código:\n\n%1$s\n\nLSMovil es gratis y libre: %2$s</string>
+
+    <string name="read_intro">Copia el mensaje completo que te mandaron. La aplicación encuentra el código.</string>
+    <string name="read_paste">Pegar mensaje</string>
+    <string name="read_code">O escribe el código</string>
+    <string name="read_open">Abrir</string>
+    <string name="read_no_code">No hay un código válido. Copia el mensaje completo e inténtalo de nuevo.</string>
+    <string name="read_question">¿Qué dice el mensaje?</string>
+    <string name="read_answer">Tu respuesta</string>
+    <string name="read_check">Comprobar</string>
+    <string name="read_wrong">Todavía no. Míralo de nuevo, en cámara lenta si hace falta.</string>
+    <string name="read_show">Ver la respuesta</string>
+    <string name="read_right">Lo leíste bien</string>
+    <string name="read_was">El mensaje decía</string>
+    <string name="read_reply">Responder con otro mensaje</string>
+    <plurals name="read_length">
+        <item quantity="one">El mensaje tiene %1$d letra</item>
+        <item quantity="many">El mensaje tiene %1$d letras</item>
+        <item quantity="other">El mensaje tiene %1$d letras</item>
+    </plurals>
+
+    <string name="share_video">Compartir en video</string>
+    <string name="video_message">Mensaje deletreado</string>
+    <string name="video_question">¿Qué dice este mensaje?</string>
+    <string name="video_making">Preparando: %1$s</string>
+    <string name="video_ready">Video listo: %1$s</string>
+    <string name="video_detail">Se crea en tu teléfono y nadie lo ve hasta que tú lo envías.</string>
+    <string name="video_send">Enviar video</string>
+    <string name="video_error">No se pudo crear el video</string>
+    <string name="video_error_detail">Libera un poco de espacio y vuelve a intentarlo.</string>
+    <string name="video_text_sign">%1$s en Lengua de Señas Mexicana. Hecho con LSMovil.</string>
+    <string name="video_text_message">¿Puedes leer este mensaje en Lengua de Señas Mexicana? Hecho con LSMovil.</string>
+    <string name="credit_letters">LSMovil · Datos: Ricardo Morfín, CC BY 4.0, modificados</string>
+    <string name="credit_moving_letters">LSMovil · Datos: Navarrete-López y Lopez-Nava, CC BY 4.0, modificados</string>
+    <string name="credit_all_letters">LSMovil · Datos: Morfín; Navarrete-López y Lopez-Nava, CC BY 4.0</string>
+    <string name="credit_words">LSMovil · Datos: MSL-150, A. J. Becerril Carrillo, CC BY 4.0, modificados</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Tu avance</string>
+    <plurals name="grace_left">
+        <item quantity="one">Tienes %1$d comodín: si faltas un día, tu racha sigue.</item>
+        <item quantity="many">Tienes %1$d comodines: si faltas un día, tu racha sigue.</item>
+        <item quantity="other">Tienes %1$d comodines: si faltas un día, tu racha sigue.</item>
+    </plurals>
+    <string name="grace_none">Ganas un comodín por cada cinco días de práctica.</string>
+    <string name="skills_title">Lo que ya sabes</string>
+    <string name="skill_letters_read">Letras que reconoces</string>
+    <string name="skill_letters_make">Letras que haces</string>
+    <string name="skill_numbers">Números que reconoces</string>
+    <string name="skill_words">Palabras que reconoces</string>
+    <string name="count_of">%1$d de %2$d</string>
+    <string name="achievements_title">Logros</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="setting_goal">Meta diaria</string>
+    <string name="setting_goal_value">%1$d respuestas</string>
+    <string name="setting_left">Soy persona zurda</string>
+    <string name="setting_left_detail">Muestra las señas con la mano izquierda</string>
+    <string name="setting_account">Cuenta y respaldo</string>
+    <string name="setting_account_off">Tu avance se guarda solo en este teléfono</string>
+    <string name="setting_account_on">Sesión iniciada como %1$s</string>
+    <string name="setting_about">Acerca de LSMovil</string>
+    <string name="setting_about_detail">Créditos, privacidad y licencias</string>
+    <string name="setting_reset">Borrar mi avance</string>
+    <string name="reset_title">¿Borrar tu avance?</string>
+    <string name="reset_message">Se borran las señas aprendidas, los logros y la racha de este teléfono. No se puede deshacer.</string>
+    <string name="reset_done">Avance borrado</string>
+    <string name="delete">Borrar</string>
+    <string-array name="goal_names">
+        <item>Tranquila: 8 respuestas</item>
+        <item>Constante: 15 respuestas</item>
+        <item>Intensa: 30 respuestas</item>
+    </string-array>
+    <integer-array name="goal_values">
+        <item>8</item>
+        <item>15</item>
+        <item>30</item>
+    </integer-array>
+    <string name="ach_vocales">Reconoces las cinco vocales</string>
+    <string name="ach_primera_sena">Hiciste tu primera seña con la cámara</string>
+    <string name="ach_primera_palabra">Deletreaste tu primera palabra</string>
+    <string name="ach_alfabeto_leer">Reconoces todo el alfabeto</string>
+    <string name="ach_alfabeto_hacer">Haces todo el alfabeto</string>
+    <string name="ach_movimiento">Haces las seis letras con movimiento</string>
+    <string name="ach_numeros">Haces los números del 1 al 10</string>
+    <string name="ach_diez_palabras">Deletreaste diez palabras distintas</string>
+    <string name="ach_vocabulario">Reconoces treinta palabras</string>
+    <string name="ach_memoria">Recuerdas veinte señas después de semanas</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">Aprende Lengua de Señas Mexicana con tus manos</string>
+    <string name="welcome_body">Mira la seña, reconócela y hazla frente a la cámara. Unos minutos al día son suficientes.</string>
+    <string name="welcome_start">Empezar</string>
+    <string name="hand_title">¿Con qué mano escribes?</string>
+    <string name="hand_body">Al señar, esa será tu mano principal. Te mostraremos las señas con ella.</string>
+    <string name="hand_right">Con la derecha</string>
+    <string name="hand_left">Con la izquierda</string>
+    <string name="goal_title">¿Cuánto quieres practicar al día?</string>
+    <string name="goal_body">Puedes cambiarlo cuando quieras en tu perfil.</string>
+    <string name="person_title">¿Quién te enseña las señas?</string>
+    <string name="person_body">Elige a tu personaje. Puedes cambiarlo en el vestidor cuando quieras, y el cabello, la ropa y los accesorios son para cualquiera.</string>
+    <string name="onboarding_done">Ir a mi primera lección</string>
+
+    <!-- Account -->
+    <string name="account_title">Cuenta y respaldo</string>
+    <string name="account_unavailable">Las cuentas no están activas en esta versión</string>
+    <string name="account_unavailable_detail">Puedes usar toda la aplicación sin cuenta. Tu avance se guarda en este teléfono.</string>
+    <string name="account_why">Con una cuenta puedes recuperar tu avance si cambias de teléfono. Todo lo demás funciona igual sin ella.</string>
+    <string name="account_name">Nombre</string>
+    <string name="account_email">Correo electrónico</string>
+    <string name="account_password">Contraseña</string>
+    <string name="account_password_help">Al menos 8 caracteres</string>
+    <string name="account_sign_in">Iniciar sesión</string>
+    <string name="account_sign_up">Crear cuenta</string>
+    <string name="account_to_sign_up">No tengo cuenta</string>
+    <string name="account_to_sign_in">Ya tengo cuenta</string>
+    <string name="account_google">Continuar con Google</string>
+    <string name="account_forgot">Olvidé mi contraseña</string>
+    <string name="account_reset_sent">Si hay una cuenta con ese correo, recibirás un enlace para cambiar la contraseña.</string>
+    <string name="account_sync">Respaldar ahora</string>
+    <string name="account_synced">Tu avance está respaldado</string>
+    <string name="account_sign_out">Cerrar sesión</string>
+    <string name="account_signed_out">Sesión cerrada. Tu avance sigue en este teléfono.</string>
+    <string name="account_delete">Eliminar cuenta</string>
+    <string name="account_delete_title">¿Eliminar tu cuenta?</string>
+    <string name="account_delete_message">Se borran tu cuenta y el respaldo en línea. El avance de este teléfono se conserva.</string>
+    <string name="account_delete_password">Escribe tu contraseña para confirmar que eres tú.</string>
+    <string name="account_deleted">Tu cuenta y tu respaldo se eliminaron</string>
+    <string name="error_name">Escribe tu nombre</string>
+    <string name="error_email">Escribe un correo válido</string>
+    <string name="error_password">Usa al menos 8 caracteres</string>
+    <string name="error_password_empty">Escribe tu contraseña</string>
+    <string name="error_credentials">El correo o la contraseña no coinciden</string>
+    <string name="error_email_used">Ya hay una cuenta con ese correo. Inicia sesión.</string>
+    <string name="error_weak_password">Elige una contraseña más difícil de adivinar</string>
+    <string name="error_network">No hay conexión. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="error_too_many">Demasiados intentos. Espera unos minutos.</string>
+    <string name="error_google">No se pudo usar tu cuenta de Google. Prueba con tu correo.</string>
+    <string name="error_newer_backup">El respaldo se hizo con una versión más nueva. Actualiza la aplicación.</string>
+    <string name="error_unknown">Algo salió mal. Inténtalo de nuevo.</string>
+
+    <!-- About -->
+    <string name="about_title">Acerca de LSMovil</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_intro">LSMovil es un proyecto libre para dar los primeros pasos en la Lengua de Señas Mexicana. Nació como proyecto modular en la Universidad de Guadalajara.</string>
+    <string name="about_limits_title">Qué puedes esperar</string>
+    <string name="about_limits">La LSM es la lengua de la comunidad sorda de México, con gramática propia y variantes según la región y la edad. Esta aplicación enseña el alfabeto, los números y un vocabulario básico. No sustituye a docentes sordos ni a intérpretes.\n\nLas palabras se tomaron de una sola persona señante, así que en tu región pueden hacerse de otra forma.\n\nLa cámara puede equivocarse. En las palabras compara tus manos con las del personaje: revisa la forma, el lugar y el movimiento, pero no la expresión de la cara.</string>
+    <string name="about_deaf_title">Falta la revisión de personas sordas</string>
+    <string name="about_deaf">Ninguna persona sorda usuaria de la LSM ha validado todavía este contenido. Es la ayuda que más necesitamos. Si ves una seña incorrecta o conoces otra variante, cuéntanos en GitHub.</string>
+    <string name="about_privacy_title">Privacidad</string>
+    <string name="about_privacy">La imagen de la cámara se analiza en tu teléfono, no se guarda y nunca se envía. Tu avance se guarda en el teléfono. Los mensajes y videos salen solo cuando tú los envías, y los códigos no están cifrados. Solo si creas una cuenta se respaldan tu nombre, tu correo y tu avance.</string>
+    <string name="about_team_title">Equipo</string>
+    <string name="about_team" translatable="false">Alan Raul Arellano Gonzalez\nAlberto Leonel Mejía Hernández\nDiego Alejandro Guzmán Paniagua</string>
+    <string name="about_data_title">Datos y materiales</string>
+    <string name="about_data">Las animaciones y los modelos se obtuvieron a partir de estos conjuntos de datos, publicados con licencia CC BY 4.0. Los procesamos y modificamos. Sus autores no respaldan esta aplicación.\n\nAlfabeto estático de la LSM, Ricardo Morfín. Zenodo 10067509.\n\nLetras dinámicas de la LSM, Navarrete-López y Lopez-Nava. Zenodo 19154645.\n\nMSL-150, Armando de Jesús Becerril Carrillo, Universidad Anáhuac México. Zenodo 17783312.\n\nLas descripciones de las señas son propias y se contrastaron con el diccionario Manos con Voz. La expresión de la cara se tomó del Diccionario de Lengua de Señas Mexicana de la Ciudad de México (2017) y de la Gramática de la Lengua de Señas Mexicana de Miroslava Cruz Aldrete (2008).\n\nPersonaje en 3D: cabeza a partir de Human Base Meshes, Blender Studio, CC0. Manos a partir de WebXR Input Profiles, copyright (c) 2019 Amazon, licencia MIT.\n\nTipografía Lexend, licencia SIL OFL 1.1. Iconos Material Symbols, MediaPipe y Filament, licencia Apache 2.0.</string>
+    <string name="about_code">Ver el código en GitHub</string>
+    <string name="about_code_url" translatable="false">https://github.com/alan-are/LSMovil</string>
+    <string name="no_browser">No hay una aplicación para abrir el enlace</string>
+
+    <!-- Wardrobe -->
+    <string name="wardrobe_title">Vestidor</string>
+    <string name="wardrobe_stage">Tu personaje. Toca para saludar.</string>
+    <string name="wardrobe_photo">Compartir una foto</string>
+    <string name="wardrobe_photo_text">Estoy aprendiendo Lengua de Señas Mexicana con LSMovil.</string>
+    <string name="wardrobe_photo_error">No se pudo guardar la foto</string>
+    <string name="wear_worn">%1$s, en uso</string>
+    <string name="wear_locked">%1$s, por conseguir. %2$s. %3$s</string>
+    <string name="slot_body">Persona</string>
+    <string name="slot_skin">Piel</string>
+    <string name="slot_hair">Cabello</string>
+    <string name="slot_hair_color">Color de cabello</string>
+    <string name="slot_eyes">Ojos</string>
+    <string name="slot_top">Ropa</string>
+    <string name="slot_top_color">Color de ropa</string>
+    <string name="slot_pattern">Estampado</string>
+    <string name="slot_extra">Accesorio</string>
+    <string name="slot_place">Lugar</string>
+    <string name="reward_item_of">%1$s. Nuevo en tu vestidor</string>
+    <string name="need_line">%1$s: %2$s</string>
+    <string name="need_unit">Conoce todas las señas de “%1$s”</string>
+    <string name="need_signs">Conoce %1$d señas</string>
+    <string name="need_days">Practica %1$d días, seguidos o no</string>
+    <string name="need_jade">Lleva %1$d piezas a jade</string>
+    <string name="need_achievements">Consigue %1$d logros</string>
+    <string name="need_spelled">Deletrea %1$d palabras distintas con la cámara</string>
+    <string name="need_challenges">Termina %1$d retos del día</string>
+    <string name="item_mujer">Mujer</string>
+    <string name="item_hombre">Hombre</string>
+    <string name="item_canela">Canela</string>
+    <string name="item_miel">Miel</string>
+    <string name="item_arena">Arena</string>
+    <string name="item_cacao">Cacao</string>
+    <string name="item_cafe">Café</string>
+    <string name="item_trigo">Trigo</string>
+    <string name="item_corto">Corto</string>
+    <string name="item_melena">Melena</string>
+    <string name="item_rizos">Rizos</string>
+    <string name="item_trenzas">Trenzas</string>
+    <string name="item_afro">Afro</string>
+    <string name="item_largo">Largo</string>
+    <string name="item_chongo">Chongo</string>
+    <string name="item_ninguno">Sin cabello</string>
+    <string name="item_cresta">Cresta</string>
+    <string name="item_negro">Negro</string>
+    <string name="item_castano">Castaño</string>
+    <string name="item_cobrizo">Cobrizo</string>
+    <string name="item_rubio">Rubio</string>
+    <string name="item_canas">Canas</string>
+    <string name="item_azul">Azul</string>
+    <string name="item_turquesa">Turquesa</string>
+    <string name="item_magenta">Magenta</string>
+    <string name="item_ojos_cafe">Cafés</string>
+    <string name="item_ojos_miel">Miel</string>
+    <string name="item_ojos_verde">Verdes</string>
+    <string name="item_ojos_azul">Azules</string>
+    <string name="item_ojos_gris">Grises</string>
+    <string name="item_ojos_violeta">Violeta</string>
+    <string name="item_playera">Playera</string>
+    <string name="item_sudadera">Sudadera</string>
+    <string name="item_bufanda">Bufanda</string>
+    <string name="item_overol">Overol</string>
+    <string name="item_chamarra">Chamarra</string>
+    <string name="item_marino">Marino</string>
+    <string name="item_teja">Teja</string>
+    <string name="item_jade">Jade</string>
+    <string name="item_mostaza">Mostaza</string>
+    <string name="item_grana">Grana</string>
+    <string name="item_lavanda">Lavanda</string>
+    <string name="item_carbon">Carbón</string>
+    <string name="item_hueso">Hueso</string>
+    <string name="item_rosa">Rosa mexicano</string>
+    <string name="item_nocturno">Nocturno</string>
+    <string name="item_liso">Liso</string>
+    <string name="item_rayas">Rayas</string>
+    <string name="item_degradado">Degradado</string>
+    <string name="item_bordado">Bordado</string>
+    <string name="item_greca">Greca</string>
+    <string name="item_mangas">Mangas</string>
+    <string name="item_estrellas">Estrellas</string>
+    <string name="item_nada">Nada</string>
+    <string name="item_lentes">Lentes redondos</string>
+    <string name="item_aretes">Aretes</string>
+    <string name="item_lentes_cuadrados">Lentes cuadrados</string>
+    <string name="item_gorra">Gorra</string>
+    <string name="item_audifonos">Audífonos</string>
+    <string name="item_flores">Corona de flores</string>
+    <string name="item_estudio">Estudio</string>
+    <string name="item_plaza">Plaza del pueblo</string>
+    <string name="item_playa">Playa</string>
+    <string name="item_desierto">Desierto</string>
+    <string name="item_selva">Selva</string>
+    <string name="item_cempasuchil">Campo de cempasúchil</string>
+    <string name="item_feria">Feria</string>
+    <string name="item_cosmos">Cosmos</string>
+
+    <!-- Collection -->
+    <string name="collection_title">Vitrina</string>
+    <string name="collection_open">Ver seña</string>
+    <string name="collection_all">Todas</string>
+    <string name="collection_chip">%1$s, %2$d</string>
+    <string name="collection_empty">Todavía no tienes piezas de este material. Cambian solas cuando repasas y las sigues recordando.</string>
+    <string name="collection_piece">%1$s, %2$s</string>
+    <string-array name="pieces">
+        <item>por descubrir</item>
+        <item>barro</item>
+        <item>talavera</item>
+        <item>jade</item>
+        <item>oro</item>
+    </string-array>
+    <string-array name="piece_filters">
+        <item>Por descubrir</item>
+        <item>Barro</item>
+        <item>Talavera</item>
+        <item>Jade</item>
+        <item>Oro</item>
+    </string-array>
+    <string-array name="piece_next">
+        <item>Apréndela en una lección para tener la pieza.</item>
+        <item>Pieza de barro. Será de talavera cuando la recuerdes por unos días.</item>
+        <item>Pieza de talavera. Será de jade cuando la recuerdes por semanas.</item>
+        <item>Pieza de jade. Será de oro cuando la domines.</item>
+        <item>Pieza de oro. La dominas.</item>
+    </string-array>
+
+    <!-- Goals of the day -->
+    <string name="goals_title">Retos de hoy</string>
+    <string name="goals_done">Listos por hoy</string>
+    <string name="goal_lesson">Termina una lección o un repaso</string>
+    <string name="goal_meet">Conoce %1$d señas nuevas</string>
+    <string name="goal_answer">Responde bien %1$d veces</string>
+    <string name="goal_make">Haz %1$d señas con la cámara</string>
+    <string name="goal_spell">Deletrea %1$d palabras con la cámara</string>
+    <string name="goal_flash">Acierta %1$d señas en Relámpago</string>
+    <string name="goal_pairs">Juega Frente a frente con alguien</string>
+    <string name="goal_read">Lee %1$d palabras deletreadas</string>
+    <string name="goal_write">Envía un mensaje en señas</string>
+    <string name="goal_finished">Reto terminado</string>
+    <string name="prize_next">Próximo lugar: %1$s</string>
+    <string name="prize_progress">%1$d de %2$d retos</string>
+    <string name="reward_item">Nuevo en tu vestidor</string>
+    <string name="reward_achievement">Logro</string>
+    <plurals name="reward_pieces">
+        <item quantity="one">%1$d pieza nueva</item>
+        <item quantity="many">%1$d piezas nuevas</item>
+        <item quantity="other">%1$d piezas nuevas</item>
+    </plurals>
+    <string name="reward_pieces_detail">Te esperan en la vitrina</string>
+    <plurals name="reward_more">
+        <item quantity="one">Y %1$d novedad más en tu vestidor</item>
+        <item quantity="many">Y %1$d novedades más en tu vestidor</item>
+        <item quantity="other">Y %1$d novedades más en tu vestidor</item>
+    </plurals>
+    <string name="reward_new">hay novedades</string>
+    <string name="reward_see">Ver</string>
+
+    <!-- Quick game -->
+    <string name="flash_title">Relámpago</string>
+    <string name="flash_best">Mejor marca: %1$d</string>
+    <string name="flash_new">Lee señas al vuelo</string>
+    <string name="flash_setup">¿Cuántas señas lees al vuelo?</string>
+    <string name="flash_setup_timed">Tienes un minuto. Si fallas, ves la respuesta y sigues.</string>
+    <string name="flash_setup_calm">Son quince señas, sin prisa.</string>
+    <string name="flash_setup_words">Son cinco palabras deletreadas. Puedes verlas de nuevo.</string>
+    <string name="flash_timed">Un minuto</string>
+    <string name="flash_calm">Sin reloj</string>
+    <string name="flash_words">Palabras deletreadas</string>
+    <string name="flash_start">Empezar</string>
+    <string name="flash_again">Jugar otra vez</string>
+    <string name="flash_streak">%1$d seguidas</string>
+    <plurals name="flash_result">
+        <item quantity="one">%1$d acierto</item>
+        <item quantity="many">%1$d aciertos</item>
+        <item quantity="other">%1$d aciertos</item>
+    </plurals>
+    <string name="flash_record">Es tu mejor marca.</string>
+    <string name="flash_result_best">Tu mejor marca es %1$d.</string>
+    <string name="flash_result_calm">Respondiste %1$d.</string>
+
+    <!-- New settings -->
+    <string name="setting_three">Gráficos 3D</string>
+    <string name="setting_three_detail">Desactívalos si tu teléfono va lento o para ahorrar batería</string>
+    <string name="setting_three_missing">Este teléfono no los permite</string>
+    <string name="setting_fingers">Un color para cada dedo</string>
+    <string name="setting_fingers_detail">Ayuda a distinguir los dedos en el modelo 3D</string>
+    <string name="setting_sounds">Sonidos</string>
+    <string name="setting_sounds_detail">Todo lo que suena también se ve y se siente</string>
+    <string name="ach_siete_dias">Practicaste siete días</string>
+    <string name="ach_treinta_dias">Practicaste treinta días</string>
+    <string name="ach_retos">Terminaste diez retos del día</string>
+    <string name="ach_oro">Tienes diez piezas de oro</string>
+    <string name="ach_todas">Conoces todas las señas de la app</string>
+</resources>
+

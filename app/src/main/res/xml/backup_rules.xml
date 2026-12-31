@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the learner's progress and settings. Sessions of the account stay on the phone. -->
+<full-backup-content>
+    <include domain="sharedpref" path="progress.xml" />
+    <include domain="sharedpref" path="settings.xml" />
+</full-backup-content>

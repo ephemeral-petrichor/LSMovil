@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Type.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/lexend_700</item>
+        <item name="android:fontFamily">@font/lexend_700</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="Type.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/lexend_600</item>
+        <item name="android:fontFamily">@font/lexend_600</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+    </style>
+    <style name="Type.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/lexend_600</item>
+        <item name="android:fontFamily">@font/lexend_600</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="Type.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/lexend_600</item>
+        <item name="android:fontFamily">@font/lexend_600</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Type.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/lexend_400</item>
+        <item name="android:fontFamily">@font/lexend_400</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Type.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/lexend_400</item>
+        <item name="android:fontFamily">@font/lexend_400</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Type.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/lexend_400</item>
+        <item name="android:fontFamily">@font/lexend_400</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Type.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/lexend_600</item>
+        <item name="android:fontFamily">@font/lexend_600</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Type.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/lexend_500</item>
+        <item name="android:fontFamily">@font/lexend_500</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+</resources>

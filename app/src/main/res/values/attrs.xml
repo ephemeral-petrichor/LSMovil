@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="FlowLayout">
+        <attr name="centered" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="Section">
+        <attr name="sectionTitle" format="string" />
+        <!-- Name under which the phone remembers that it was folded. -->
+        <attr name="sectionKey" format="string" />
+    </declare-styleable>
+</resources>
