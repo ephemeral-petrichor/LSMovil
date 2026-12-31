@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:paddingHorizontal="@dimen/side"
+            android:paddingTop="20dp"
+            android:text="@string/together_title"
+            android:textAppearance="?textAppearanceHeadlineSmall"
+            android:textColor="?colorOnSurface" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/side"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_stage"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <com.example.lsmovil.ui.widget.SignWindow
+                android:id="@+id/window"
+                android:layout_width="match_parent"
+                android:layout_height="230dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/together_intro"
+                android:textAppearance="?textAppearanceTitleLarge"
+                android:textColor="@color/on_stage" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/pair_card"
+                android:textAppearance="?textAppearanceBodyMedium"
+                android:textColor="@color/on_stage_muted" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pair"
+                style="@style/Button.OnStage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/pair_open"
+                app:icon="@drawable/ic_together_on"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:accessibilityHeading="true"
+            android:layout_marginBottom="4dp"
+            android:paddingHorizontal="@dimen/side"
+            android:text="@string/together_far"
+            android:textAppearance="?textAppearanceTitleLarge"
+            android:textColor="?colorOnSurface" />
+
+        <include android:id="@+id/write" layout="@layout/item_action" />
+
+        <include android:id="@+id/read" layout="@layout/item_action" />
+
+        <include android:id="@+id/video" layout="@layout/item_action" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/side"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_soft"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:text="@string/deaf_title"
+                android:textAppearance="?textAppearanceTitleLarge"
+                android:textColor="?colorOnSurface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawablePadding="12dp"
+                android:text="@string/deaf_1"
+                android:textAppearance="?textAppearanceBodyLarge"
+                android:textColor="?colorOnSurface"
+                app:drawableStartCompat="@drawable/ic_check"
+                app:drawableTint="?colorTertiary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawablePadding="12dp"
+                android:text="@string/deaf_2"
+                android:textAppearance="?textAppearanceBodyLarge"
+                android:textColor="?colorOnSurface"
+                app:drawableStartCompat="@drawable/ic_check"
+                app:drawableTint="?colorTertiary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawablePadding="12dp"
+                android:text="@string/deaf_3"
+                android:textAppearance="?textAppearanceBodyLarge"
+                android:textColor="?colorOnSurface"
+                app:drawableStartCompat="@drawable/ic_check"
+                app:drawableTint="?colorTertiary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawablePadding="12dp"
+                android:text="@string/deaf_4"
+                android:textAppearance="?textAppearanceBodyLarge"
+                android:textColor="?colorOnSurface"
+                app:drawableStartCompat="@drawable/ic_check"
+                app:drawableTint="?colorTertiary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/deaf_source"
+                android:textAppearance="?textAppearanceBodySmall"
+                android:textColor="?colorOnSurfaceVariant" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
